@@ -9,7 +9,8 @@
     { path: "/inwood-eero-network.html", icon: "📡", name: "Eero Network Map", desc: "Interactive home network topology" },
     { path: "/volvo.html", icon: "🚗", name: "Volvo Dashboard", desc: "Controls, trips & map, fuel log, updates" },
     { path: "/home-value.html", icon: "🏠", name: "Home Value Tracker", desc: "Property values, history & rent data" },
-    { path: "/magic-kingdom-shade-map.html", icon: "🌤️", name: "MK Shade & Sun Map", desc: "Sun position & queue shade guide" }
+    { path: "/magic-kingdom-shade-map.html", icon: "🌤️", name: "MK Shade & Sun Map", desc: "Sun position & queue shade guide" },
+    { path: "https://ubuntu.peacock.computer", icon: "🐧", name: "Ubuntu Terminal", desc: "Browser SSH via Cloudflare Access" }
   ];
 
   function currentPath() {

@@ -23,6 +23,7 @@ Cloudflare Pages deploys this repository automatically from `main`. There is no 
 | `volvo.html` | Volvo dashboard — vehicle status, controls, trips, map, fuel tracking and updates |
 | `home-value.html` | Private Home Value Tracker — family properties, valuations, rent data, taxes and value-history charts |
 | `magic-kingdom-shade-map.html` | Magic Kingdom sun position calculator and queue shade guide, by date/time of year |
+| [ubuntu.peacock.computer](https://ubuntu.peacock.computer) | External app card: browser SSH to the Ubuntu VM, behind Cloudflare Access (SSH key required) |
 
 ## Adding a new page
 
