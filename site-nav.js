@@ -99,27 +99,66 @@
       paint();
     });
     paint();
-    document.body.appendChild(btn);
+    controls().appendChild(btn);
   }
 
   function renderFooter() {
     var mount = document.getElementById("site-footer");
     if (!mount) return;
-    var here = currentPath();
-    var links = SITE_APPS
-      .filter(function (app) { return app.path !== here; })
-      .map(function (app) { return '<a href="' + app.path + '">' + app.icon + ' ' + app.name + '</a>'; })
-      .join("");
-    var homeLink = here === "/index.html" ? "" : '<a href="/index.html">🏠 Home</a>';
+    var homeLink = currentPath() === "/index.html" ? "" : '<a href="/index.html">🏠 Home</a> · ';
     mount.innerHTML =
-      '<div class="site-footer-nav">' + homeLink + links + '</div>' +
-      '<div class="site-footer-meta"><a href="https://bstef.com">bstef.com</a> · <a href="https://github.com/bstef/bstefcf">source</a></div>';
+      '<div class="site-footer-meta">' + homeLink + '<a href="https://bstef.com">bstef.com</a> · <a href="https://github.com/bstef/bstefcf">source</a></div>';
+  }
+
+  function controls() {
+    var box = document.getElementById("site-controls");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "site-controls";
+      document.body.appendChild(box);
+    }
+    return box;
+  }
+
+  function renderQuickNav() {
+    if (currentPath() === "/index.html" || document.getElementById("quick-nav")) return;
+    var here = currentPath();
+    var wrap = document.createElement("div");
+    wrap.id = "quick-nav";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "quick-nav-btn";
+    btn.textContent = "\u2630";
+    btn.title = "All pages";
+    btn.setAttribute("aria-label", "All pages");
+    btn.setAttribute("aria-expanded", "false");
+    var panel = document.createElement("div");
+    panel.id = "quick-nav-panel";
+    panel.hidden = true;
+    panel.innerHTML = '<a class="qn-home" href="/index.html">🏠 Home</a>' + CATS.map(function (c) {
+      var items = SITE_APPS.filter(function (a) { return a.cat === c.id; }).map(function (a) {
+        return '<a href="' + a.path + '"' + (a.path === here ? ' class="current" aria-current="page"' : '') + '>' +
+          '<span class="qn-ic">' + a.icon + '</span>' + a.name + '</a>';
+      }).join("");
+      return '<div class="qn-group" data-cat="' + c.id + '"><div class="qn-title">' + c.label + '</div>' + items + '</div>';
+    }).join("");
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    controls().appendChild(wrap);
   }
 
   function init() {
     renderBack();
     renderIndexGrid();
     renderFooter();
+    renderQuickNav();
     renderThemeToggle();
   }
 
