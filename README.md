@@ -18,6 +18,7 @@ Cloudflare Pages deploys this repository automatically from `main`. There is no 
 | `whois.html` | Domain & IP WHOIS lookup |
 | `fork-sync.html` | GitHub fork sync status report |
 | `lxc-updates.html` | Weekly Proxmox LXC update status (per-container app/OS results, reboot flags); data in `lxc-update-history.json`, written by the `pve-weekly-update.sh` job on the inwood node |
+| `n8n-status.html` | n8n workflow run status (per-workflow last run, 24h/7d runs and failures); data in `n8n-run-history.json`, written daily by an n8n workflow |
 | `cloudflare.html` | Cloudflare traffic/cache/error dashboard |
 | `inwood-eero-network.html` | Interactive home network topology |
 | `volvo.html` | Volvo dashboard — vehicle status, controls, trips, map, fuel tracking and updates |

@@ -5,6 +5,7 @@
     { path: "/whois.html", icon: "🔍", name: "Whois Lookup", desc: "Domain & IP information" },
     { path: "/fork-sync.html", icon: "🍴", name: "Fork Sync Report", desc: "GitHub fork sync status" },
     { path: "/lxc-updates.html", icon: "🖥️", name: "LXC Update Status", desc: "Weekly Proxmox container update results" },
+    { path: "/n8n-status.html", icon: "⚙️", name: "n8n Run Status", desc: "Daily snapshot of n8n workflow runs and failures" },
     { path: "/cloudflare.html", icon: "☁️", name: "Cloudflare Dashboard", desc: "Traffic, cache & error metrics" },
     { path: "/inwood-eero-network.html", icon: "📡", name: "Eero Network Map", desc: "Interactive home network topology" },
     { path: "/volvo.html", icon: "🚗", name: "Volvo Dashboard", desc: "Controls, trips & map, fuel log, updates" },
