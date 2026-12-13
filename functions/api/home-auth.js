@@ -42,12 +42,14 @@ export async function onRequest(context) {
   const token = String(form.get("token") || "");
   const next = String(form.get("next") || "/home-value.html");
 
+  const allowed = ["/home-value.html", "/fuel-upload"];
+  const safePath = allowed.includes(next) ? next : "/home-value.html";
+
   if (!timingSafeEqual(token, env.DASHBOARD_TOKEN)) {
-    return redirect("/home-value.html?auth=failed");
+    return redirect(safePath + "?auth=failed");
   }
 
   const sessionValue = await sha256Hex(env.DASHBOARD_TOKEN);
   const cookie = `${COOKIE_NAME}=${sessionValue}; Path=/; Max-Age=${COOKIE_MAX_AGE}; HttpOnly; Secure; SameSite=Strict`;
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/home-value.html";
-  return redirect(safeNext, cookie);
+  return redirect(safePath, cookie);
 }

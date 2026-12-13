@@ -24,6 +24,7 @@ Cloudflare Pages deploys this repository automatically from `main`. There is no 
 | `volvo.html` | Volvo dashboard — vehicle status, controls, trips, map, fuel tracking and updates |
 | `home-value.html` | Private Home Value Tracker — family properties, valuations, rent data, taxes and value-history charts |
 | `magic-kingdom-shade-map.html` | Magic Kingdom sun position calculator and queue shade guide, by date/time of year |
+| `/fuel-upload` | Private route (no HTML file) that redirects to the n8n Fuelly CSV upload form after the dashboard-key login |
 | [ubuntu.peacock.computer](https://ubuntu.peacock.computer) | External app card: browser SSH to the Ubuntu VM, behind Cloudflare Access (SSH key required) |
 
 ## Adding a new page
@@ -123,6 +124,14 @@ A successful login creates an `HttpOnly`, `Secure`, `SameSite=Strict` cookie. Th
 The token is **not embedded in the HTML or committed to GitHub**. Keeping this repository private is additionally recommended because the property dataset currently lives in `home-value.html` itself.
 
 This is intentionally a lightweight shared-secret gate. Cloudflare Access / Zero Trust remains the stronger option if identity-based access is desired later.
+
+### Fuel Log Uploader access control
+
+`/fuel-upload` uses the same login gate and `hv_auth` cookie as the Home Value Tracker (secret `DASHBOARD_TOKEN`). After login it redirects to the n8n upload form, whose URL is held in a second Pages secret so it is not in the repo:
+
+- `FUEL_UPLOAD_URL` — the full n8n form URL (`https://n8n.peacock.computer/form/...`)
+
+If it is missing the route answers 503. The n8n form path is itself unguessable, but anyone with the URL can reach the form directly, so treat it as a secret and rotate the path in n8n if it leaks.
 
 ## Cloudflare dashboard backend
 

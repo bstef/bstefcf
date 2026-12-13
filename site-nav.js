@@ -12,7 +12,7 @@
     { path: "/home-value.html", cat: "dash", icon: "🏠", name: "Home Value Tracker", desc: "Property values, history & rent data" },
     { path: "/magic-kingdom-shade-map.html", cat: "toys", icon: "🌤️", name: "MK Shade & Sun Map", desc: "Sun position & queue shade guide" },
     { path: "https://ubuntu.peacock.computer", cat: "tools", icon: "🐧", name: "Ubuntu Terminal", desc: "Browser SSH via Cloudflare Access" },
-    { path: "https://n8n.peacock.computer/form/fuelly-upload-7k2q9x", cat: "tools", icon: "⛽", name: "Fuel Log Uploader", desc: "Upload a Fuelly CSV to the Airtable fuel log" }
+    { path: "/fuel-upload", cat: "tools", icon: "⛽", name: "Fuel Log Uploader", desc: "Upload a Fuelly CSV to the Airtable fuel log (private)" }
   ];
 
   var CATS = [
