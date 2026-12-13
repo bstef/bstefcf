@@ -24,7 +24,7 @@ Cloudflare Pages deploys this repository automatically from `main`. There is no 
 | `volvo.html` | Volvo dashboard — vehicle status, controls, trips, map, fuel tracking and updates |
 | `home-value.html` | Private Home Value Tracker — family properties, valuations, rent data, taxes and value-history charts |
 | `magic-kingdom-shade-map.html` | Magic Kingdom sun position calculator and queue shade guide, by date/time of year |
-| `/fuel-upload` | Private route (no HTML file) that redirects to the n8n Fuelly CSV upload form after the dashboard-key login |
+| `/fuel-upload` | Private route (no HTML file): after the dashboard-key login it redirects to the n8n Fuelly CSV upload form (see [Fuel log](#fuel-log-airtable--n8n)) |
 | [ubuntu.peacock.computer](https://ubuntu.peacock.computer) | External app card: browser SSH to the Ubuntu VM, behind Cloudflare Access (SSH key required) |
 
 ## Adding a new page
@@ -127,11 +127,29 @@ This is intentionally a lightweight shared-secret gate. Cloudflare Access / Zero
 
 ### Fuel Log Uploader access control
 
-`/fuel-upload` uses the same login gate and `hv_auth` cookie as the Home Value Tracker (secret `DASHBOARD_TOKEN`). After login it redirects to the n8n upload form, whose URL is held in a second Pages secret so it is not in the repo:
+`/fuel-upload` uses the same login gate and `hv_auth` cookie as the Home Value Tracker (secret `DASHBOARD_TOKEN`), so one login covers both. After login it redirects to the n8n upload form, whose URL is held in a second Pages secret so it is not in the repo:
 
 - `FUEL_UPLOAD_URL` — the full n8n form URL (`https://n8n.peacock.computer/form/...`)
 
-If it is missing the route answers 503. The n8n form path is itself unguessable, but anyone with the URL can reach the form directly, so treat it as a secret and rotate the path in n8n if it leaks.
+Pages only reads a new secret on the next deployment, so redeploy after adding it. If it is missing the route answers 503. The n8n form path is itself unguessable, but anyone with the URL can reach the form directly, so treat it as a secret and rotate the path in n8n if it leaks.
+
+## Fuel log (Airtable + n8n)
+
+Fuel history for all cars lives in an Airtable base, separate from the Volvo dashboard's own D1 fuel log (`functions/api/volvo/fuel.js`). Nothing in this repo reads or writes Airtable; the pieces below run outside it and are linked from the site.
+
+| Piece | Where | Role |
+| --- | --- | --- |
+| Fuel Log table | Airtable (base "Auto maintenance Records") | One row per fill-up for the XC90, the Honda Accord and the old XC60, with calculated MPG |
+| "Fuel Log" interface | Airtable | Dashboard with a vehicle filter and a fill-type filter |
+| Fuelly CSV upload | n8n form workflow | Imports a Fuelly export; rows already in Airtable are skipped, MPG is computed on the way in |
+| `/fuel-upload` | This repo (`functions/_middleware.js`) | Dashboard-key login in front of the n8n form |
+| ⛽ Fuel Log Uploader card | `site-nav.js` (`tools` category) | Homepage and footer link to `/fuel-upload` |
+
+How to update the log: open the ⛽ card on the homepage, log in with the dashboard key, then upload a fresh Fuelly CSV export for any of the cars.
+
+MPG is miles since the previous **full** fill-up divided by the gallons used since then (partial fill-ups count toward the gallons). Partials, a car's first fill-up and rows Fuelly flags as missed fill-ups get no MPG, and values outside 10 to 45 are not stored.
+
+Fuelly refuses automated reads of its RSS feeds (HTTP 403), so there is no scheduled import; the CSV upload is the supported route.
 
 ## Cloudflare dashboard backend
 
@@ -229,7 +247,8 @@ The deployed Pages site is still publicly reachable unless individual routes are
 - **Backend:** Cloudflare Pages Functions
 - **Database:** Cloudflare D1 where needed
 - **Scheduled Volvo polling:** GitHub Actions
-- **Authentication:** Lightweight shared-secret gates, with Cloudflare Access recommended for stronger identity-based protection
+- **Automation:** self-hosted n8n (run-status snapshot, fork sync, fuel log upload form), with Airtable for the fuel log
+- **Authentication:** Lightweight shared-secret gates, with Cloudflare Access recommended for stronger identity-based protection. `DASHBOARD_TOKEN` gates the Volvo dashboard, the Home Value Tracker and the Fuel Log Uploader
 
 ---
 Part of the [bstef.com](https://bstef.com) / [peacock.computer](https://peacock.computer) network.
