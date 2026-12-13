@@ -12,10 +12,8 @@
     { path: "/home-value.html", cat: "dash", icon: "🏠", name: "Home Value Tracker", desc: "Property values, history & rent data" },
     { path: "/magic-kingdom-shade-map.html", cat: "toys", icon: "🌤️", name: "MK Shade & Sun Map", desc: "Sun position & queue shade guide" },
     { path: "https://ubuntu.peacock.computer", cat: "tools", icon: "🐧", name: "Ubuntu Terminal", desc: "Browser SSH via Cloudflare Access" },
-    { path: "/fuel-upload", cat: "tools", icon: "⛽", name: "Fuel Log Uploader", desc: "Upload a Fuelly CSV to the Airtable fuel log (private)" },
-    { path: "/project.html", cat: "tools", icon: "📦", name: "Project Overview", desc: "How bstefcf is built: pages, data flows, access" }
+    { path: "/fuel-upload", cat: "tools", icon: "⛽", name: "Fuel Log Uploader", desc: "Upload a Fuelly CSV to the Airtable fuel log (private)" }
   ];
-  window.SITE_APPS_LIST = SITE_APPS;
 
   var CATS = [
     { id: "toys", label: "Toys" },

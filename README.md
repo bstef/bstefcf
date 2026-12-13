@@ -23,10 +23,13 @@ Cloudflare Pages deploys this repository automatically from `main`. There is no 
 | `inwood-eero-network.html` | Interactive home network topology |
 | `volvo.html` | Volvo dashboard — vehicle status, controls, trips, map, fuel tracking and updates |
 | `home-value.html` | Private Home Value Tracker — family properties, valuations, rent data, taxes and value-history charts |
-| `project.html` | Project overview page: pages, architecture diagram, data flows, access control and how to add a page (cards are read from `SITE_APPS`, so it stays in sync) |
 | `magic-kingdom-shade-map.html` | Magic Kingdom sun position calculator and queue shade guide, by date/time of year |
 | `/fuel-upload` | Private route (no HTML file): after the dashboard-key login it redirects to the n8n Fuelly CSV upload form (see [Fuel log](#fuel-log-airtable--n8n)) |
 | [ubuntu.peacock.computer](https://ubuntu.peacock.computer) | External app card: browser SSH to the Ubuntu VM, behind Cloudflare Access (SSH key required) |
+
+## Project overview page (GitHub Pages)
+
+`docs/index.html` is a standalone overview of the project (pages, architecture diagram, data flows, access control). It is separate from the Cloudflare site: it has no dependency on `site-nav.js` or `site-nav.css` and links to the live site with absolute URLs, so it works under a GitHub Pages project path. To publish it, set Settings > Pages > Source to "Deploy from a branch", branch `main`, folder `/docs`. Cloudflare Pages ignores the folder's contents unless they are linked. The launcher card list on that page is static, so update it when you add a page.
 
 ## Adding a new page
 
