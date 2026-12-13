@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+  <link rel="stylesheet" href="/site-nav.css">
+  <title>📦 bstefcf — Project overview</title>
+  <meta name="description" content="bstefcf: personal dashboards, utilities and automations on Cloudflare Pages. Architecture, pages, data flows and access control.">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --grid: rgba(255, 255, 255, 0.04);
+      --accent: #5eead4;
+      --accent-2: #818cf8;
+      --text: #e5e7eb;
+      --muted: #8b93a1;
+      --card: #10151f;
+      --border: rgba(255, 255, 255, 0.08);
+      --good: #4ade80;
+      --warn: #f5c451;
+      --node: #141b28;
+      --line: #3b4658;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7f9;
+      --grid: rgba(0, 0, 0, 0.045);
+      --accent: #0d9488;
+      --accent-2: #4f46e5;
+      --text: #1b212c;
+      --muted: #5b6575;
+      --card: #ffffff;
+      --border: rgba(0, 0, 0, 0.10);
+      --good: #15803d;
+      --warn: #b45309;
+      --node: #f1f5f9;
+      --line: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    body {
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--node);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    /* Hero */
+    header.hero { margin: 18px 0 30px; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 10px; letter-spacing: -0.02em; }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lede { max-width: 680px; color: var(--muted); font-size: 1.05rem; margin: 0 0 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .badge b { color: var(--accent); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.primary { background: var(--accent); color: #07110f; border-color: transparent; }
+    html[data-theme="light"] .btn.primary { color: #ffffff; }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 8px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat .n { font-size: 1.8rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+    .stat .l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { margin-top: 44px; }
+    h2 { font-size: 1.3rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+    h2 .n { color: var(--accent); margin-right: 8px; font-weight: 600; }
+    .sec-sub { color: var(--muted); margin: 0 0 16px; max-width: 720px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cat, var(--accent));
+      border-radius: 12px;
+      padding: 14px 15px;
+      color: var(--text);
+    }
+    a.card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--cat, var(--accent)); }
+    .card { transition: transform .15s ease, border-color .15s ease; }
+    .card .ic { font-size: 1.4rem; }
+    .card h3 { font-size: 0.98rem; margin: 6px 0 3px; }
+    .card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .card .kind { display: inline-block; margin-top: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--cat, var(--accent)); }
+    .card[data-cat="toys"] { --cat: #f472b6; }
+    .card[data-cat="tools"] { --cat: #fbbf24; }
+    .card[data-cat="status"] { --cat: #2dd4bf; }
+    .card[data-cat="dash"] { --cat: #818cf8; }
+    html[data-theme="light"] .card[data-cat="toys"] { --cat: #db2777; }
+    html[data-theme="light"] .card[data-cat="tools"] { --cat: #d97706; }
+    html[data-theme="light"] .card[data-cat="status"] { --cat: #0d9488; }
+    html[data-theme="light"] .card[data-cat="dash"] { --cat: #4f46e5; }
+
+    /* Diagram */
+    .diagram {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+    .diagram .box { fill: var(--node); stroke: var(--line); stroke-width: 1.2; }
+    .diagram .box.hl { stroke: var(--accent); }
+    .diagram .t { fill: var(--text); font-size: 13px; font-weight: 600; font-family: inherit; }
+    .diagram .s { fill: var(--muted); font-size: 11px; font-family: inherit; }
+    .diagram .lbl { fill: var(--muted); font-size: 10.5px; font-family: inherit; }
+    .diagram .ln { stroke: var(--line); stroke-width: 1.4; fill: none; }
+    .diagram .ln.dash { stroke-dasharray: 5 4; }
+    .diagram marker path { fill: var(--line); }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+    .pill.open { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+    .pill.gate { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+    .pill.key { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+
+    /* Steps */
+    ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ol.steps li {
+      counter-increment: s;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px 12px 52px;
+      position: relative;
+    }
+    ol.steps li::before {
+      content: counter(s);
+      position: absolute;
+      left: 14px;
+      top: 11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #07110f;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+    html[data-theme="light"] ol.steps li::before { color: #ffffff; }
+
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .panel h3 { margin: 0 0 8px; font-size: 1rem; }
+    .panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .panel li { margin: 4px 0; }
+    .panel li b { color: var(--text); font-weight: 600; }
+
+    footer.note { margin-top: 44px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) { .wrap { padding: 18px 14px 48px; } }
+  </style>
+  <meta name="light-theme" content="supported">
+  <script>try{if(localStorage.getItem("site-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+</head>
+
+<body>
+  <div class="wrap">
+    <div id="site-back"></div>
+
+    <header class="hero">
+      <div class="tag">&#9679; Project overview</div>
+      <h1>📦 <span class="grad">bstefcf</span></h1>
+      <p class="lede">Personal dashboards, utilities and automations on Cloudflare Pages. No frontend build step: plain HTML, CSS and JavaScript, plus a handful of Pages Functions for the parts that need a server.</p>
+      <div class="badges">
+        <span class="badge"><b>Host</b> Cloudflare Pages</span>
+        <span class="badge"><b>Deploy</b> auto from <code>main</code></span>
+        <span class="badge"><b>Frontend</b> HTML / CSS / JS</span>
+        <span class="badge"><b>Backend</b> Pages Functions</span>
+        <span class="badge"><b>Data</b> D1, n8n, Airtable</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="/index.html">Open the launcher</a>
+        <a class="btn" href="https://github.com/bstef/bstefcf">Source on GitHub</a>
+      </div>
+      <div class="stats" aria-label="Project numbers">
+        <div class="stat"><div class="n" id="stat-cards">14</div><div class="l">cards in the launcher</div></div>
+        <div class="stat"><div class="n">18</div><div class="l">Pages Function files</div></div>
+        <div class="stat"><div class="n">3</div><div class="l">gated areas, one shared key</div></div>
+        <div class="stat"><div class="n">0</div><div class="l">build steps</div></div>
+      </div>
+    </header>
+
+    <section id="whats-inside">
+      <h2><span class="n">01</span>What's inside</h2>
+      <p class="sec-sub">Every page is registered once in <code>site-nav.js</code>, which drives the launcher cards and the shared footer. Colours follow the launcher categories.</p>
+      <div class="cards" id="app-cards"></div>
+    </section>
+
+    <section id="architecture">
+      <h2><span class="n">02</span>How it fits together</h2>
+      <p class="sec-sub">GitHub is the source of truth. Cloudflare Pages serves the static files and runs the functions. n8n and a GitHub Action keep the data fresh without a database for most pages.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 860 330" role="img" aria-label="Architecture: GitHub main deploys to Cloudflare Pages. Pages Functions call Volvo, Cloudflare and weather APIs and use D1. n8n writes JSON snapshots back to the repo and writes the fuel log to Airtable.">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+
+          <rect class="box" x="20" y="20" width="170" height="64" rx="12"/>
+          <text class="t" x="105" y="48" text-anchor="middle">GitHub</text>
+          <text class="s" x="105" y="66" text-anchor="middle">bstef/bstefcf · main</text>
+
+          <rect class="box hl" x="300" y="20" width="210" height="64" rx="12"/>
+          <text class="t" x="405" y="48" text-anchor="middle">Cloudflare Pages</text>
+          <text class="s" x="405" y="66" text-anchor="middle">static pages + functions</text>
+
+          <rect class="box" x="620" y="20" width="200" height="64" rx="12"/>
+          <text class="t" x="720" y="48" text-anchor="middle">Browser</text>
+          <text class="s" x="720" y="66" text-anchor="middle">bstef.net · bstef.pages.dev</text>
+
+          <path class="ln" d="M190 52 H298" marker-end="url(#arr)"/>
+          <text class="lbl" x="244" y="44" text-anchor="middle">auto deploy</text>
+          <path class="ln" d="M510 52 H618" marker-end="url(#arr)"/>
+          <text class="lbl" x="564" y="44" text-anchor="middle">serves</text>
+
+          <rect class="box" x="300" y="150" width="210" height="58" rx="12"/>
+          <text class="t" x="405" y="176" text-anchor="middle">Pages Functions</text>
+          <text class="s" x="405" y="194" text-anchor="middle">/api/*  ·  login gate</text>
+          <path class="ln" d="M405 84 V148" marker-end="url(#arr)"/>
+
+          <rect class="box" x="20" y="150" width="170" height="58" rx="12"/>
+          <text class="t" x="105" y="176" text-anchor="middle">D1 database</text>
+          <text class="s" x="105" y="194" text-anchor="middle">Volvo trips and fuel</text>
+          <path class="ln" d="M298 179 H192" marker-end="url(#arr)"/>
+
+          <rect class="box" x="620" y="130" width="200" height="30" rx="8"/>
+          <text class="s" x="720" y="150" text-anchor="middle">Volvo Connected Vehicle API</text>
+          <rect class="box" x="620" y="168" width="200" height="30" rx="8"/>
+          <text class="s" x="720" y="188" text-anchor="middle">Cloudflare GraphQL Analytics</text>
+          <rect class="box" x="620" y="206" width="200" height="30" rx="8"/>
+          <text class="s" x="720" y="226" text-anchor="middle">Open-Meteo · NWS · Overpass</text>
+          <path class="ln" d="M510 170 H618" marker-end="url(#arr)"/>
+
+          <rect class="box" x="300" y="270" width="210" height="46" rx="12"/>
+          <text class="t" x="405" y="290" text-anchor="middle">n8n (self-hosted)</text>
+          <text class="s" x="405" y="306" text-anchor="middle">automations</text>
+
+          <path class="ln dash" d="M300 293 H215 V112 H160 V86" marker-end="url(#arr)"/>
+          <text class="lbl" x="222" y="262">commits JSON snapshots</text>
+
+          <rect class="box" x="620" y="270" width="200" height="46" rx="12"/>
+          <text class="t" x="720" y="290" text-anchor="middle">Airtable</text>
+          <text class="s" x="720" y="306" text-anchor="middle">fuel log + dashboard</text>
+          <path class="ln dash" d="M510 293 H618" marker-end="url(#arr)"/>
+          <text class="lbl" x="564" y="285" text-anchor="middle">CSV upload</text>
+        </svg>
+      </div>
+    </section>
+
+    <section id="data-flows">
+      <h2><span class="n">03</span>Data flows</h2>
+      <p class="sec-sub">Status pages read a JSON file committed to the repo, so they need no backend. The files are refreshed by scheduled jobs.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Page or feature</th><th>Data</th><th>Refreshed by</th></tr></thead>
+          <tbody>
+            <tr><td>n8n Run Status</td><td><code>n8n-run-history.json</code></td><td>Daily n8n workflow</td></tr>
+            <tr><td>Fork Sync Report</td><td><code>fork-sync-history.json</code></td><td>n8n fork-sync workflow</td></tr>
+            <tr><td>LXC Update Status</td><td><code>lxc-update-history.json</code></td><td>Weekly job on the Proxmox node</td></tr>
+            <tr><td>Volvo trips</td><td>D1 location samples</td><td>GitHub Action, every five minutes</td></tr>
+            <tr><td>Cloudflare Dashboard</td><td>GraphQL Analytics, live</td><td>Pages Function on each load</td></tr>
+            <tr><td>MK Shade &amp; Sun Map</td><td><code>mk-geo.json</code> snapshot, plus live weather</td><td>Manual refresh script, Open-Meteo and NWS</td></tr>
+            <tr><td>Fuel log</td><td>Airtable table and interface</td><td>CSV upload through an n8n form</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="access">
+      <h2><span class="n">04</span>Access control</h2>
+      <p class="sec-sub">Three shared-secret gates, one shared key. Secret values live in Cloudflare Pages and are never committed.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Route</th><th>Protection</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td>Most pages</td><td><span class="pill open">public</span></td><td>Static files, no login</td></tr>
+            <tr><td>Home Value Tracker</td><td><span class="pill gate">login</span></td><td>Middleware gate with an <code>HttpOnly</code> cookie</td></tr>
+            <tr><td>Fuel Log Uploader</td><td><span class="pill gate">login</span></td><td>Same gate, then a redirect to the private upload form</td></tr>
+            <tr><td>Volvo APIs</td><td><span class="pill key">bearer key</span></td><td>Dashboard key as a bearer token; the poll endpoint has its own secret</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="add-page">
+      <h2><span class="n">05</span>Add a page</h2>
+      <p class="sec-sub">No tooling to install.</p>
+      <ol class="steps">
+        <li>Add the new <code>.html</code> file, starting from an existing page for the nav hooks and theme toggle.</li>
+        <li>Add one entry to <code>SITE_APPS</code> in <code>site-nav.js</code> with a category, icon, name and description.</li>
+        <li>Commit and push to <code>main</code>. Cloudflare Pages deploys it automatically.</li>
+      </ol>
+    </section>
+
+    <section id="stack">
+      <h2><span class="n">06</span>Stack and conventions</h2>
+      <div class="two">
+        <div class="panel">
+          <h3>Stack</h3>
+          <ul>
+            <li><b>Hosting:</b> Cloudflare Pages</li>
+            <li><b>Source:</b> GitHub, deploys from <code>main</code></li>
+            <li><b>Server code:</b> Pages Functions in <code>functions/</code></li>
+            <li><b>Database:</b> Cloudflare D1 for the Volvo dashboard</li>
+            <li><b>Automation:</b> n8n, one GitHub Action, Airtable</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Conventions</h3>
+          <ul>
+            <li>Every page has an emoji favicon and the shared nav and footer.</li>
+            <li>Dark by default, with a light theme toggle on pages that opt in.</li>
+            <li>Secrets stay in Pages or n8n; the repo holds none.</li>
+            <li>Private routes are marked <code>noindex</code> and <code>no-store</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="note">Full details, secret names and setup notes are in the repository README.</footer>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <script>
+    // Cards come from the same list the launcher uses, so this page never drifts from it.
+    (function () {
+      var KIND = { toys: "Toy", tools: "Tool", status: "Status", dash: "Dashboard" };
+      function build() {
+        var apps = window.SITE_APPS_LIST;
+        var el = document.getElementById("app-cards");
+        if (!el || !apps) return;
+        var sc = document.getElementById("stat-cards");
+        if (sc) sc.textContent = apps.length;
+        el.innerHTML = apps.map(function (a) {
+          var ext = /^https?:/.test(a.path) ? ' target="_blank" rel="noopener"' : "";
+          return '<a class="card" data-cat="' + a.cat + '" href="' + a.path + '"' + ext + '>' +
+            '<div class="ic">' + a.icon + '</div><h3>' + a.name + '</h3><p>' + a.desc + '</p>' +
+            '<span class="kind">' + (KIND[a.cat] || a.cat) + '</span></a>';
+        }).join("");
+      }
+      window.addEventListener("load", build);
+    })();
+  </script>
+  <script src="/site-nav.js" defer></script>
+</body>
+
+</html>
