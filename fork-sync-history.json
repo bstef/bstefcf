@@ -4999,5 +4999,90 @@
     ],
     "conflictRepos": [],
     "notes": "Run by n8n via GitHub merge-upstream API (no browser)."
+  },
+  {
+    "date": "2026-12-13T03:07:22.339-05:00",
+    "dateDisplay": "Dec 13, 2026, 3:07 AM",
+    "status": "success",
+    "forksChecked": 97,
+    "synced": 18,
+    "upToDate": 79,
+    "conflicts": 0,
+    "syncedRepos": [
+      {
+        "name": "awesome-swift-macos-apps",
+        "detail": "fast-forward from jaywcjlove:main → updated"
+      },
+      {
+        "name": "bitchat",
+        "detail": "merge from permissionlesstech:main → updated"
+      },
+      {
+        "name": "claude-code-templates",
+        "detail": "fast-forward from davila7:main → updated"
+      },
+      {
+        "name": "cloudflare-os",
+        "detail": "fast-forward from cloudflare:main → updated"
+      },
+      {
+        "name": "ever-gauzy",
+        "detail": "fast-forward from ever-co:develop → updated"
+      },
+      {
+        "name": "Ghost",
+        "detail": "fast-forward from TryGhost:main → updated"
+      },
+      {
+        "name": "ghostty",
+        "detail": "fast-forward from ghostty-org:main → updated"
+      },
+      {
+        "name": "humblehttp",
+        "detail": "fast-forward from rfc-st:master → updated"
+      },
+      {
+        "name": "Office365SecurityScripts",
+        "detail": "fast-forward from directorcia:master → updated"
+      },
+      {
+        "name": "open-design",
+        "detail": "fast-forward from nexu-io:main → updated"
+      },
+      {
+        "name": "openclaw",
+        "detail": "fast-forward from openclaw:main → updated"
+      },
+      {
+        "name": "opencti",
+        "detail": "fast-forward from OpenCTI-Platform:master → updated"
+      },
+      {
+        "name": "opentodo",
+        "detail": "fast-forward from OpenTodoApp:main → updated"
+      },
+      {
+        "name": "penguinpdf",
+        "detail": "fast-forward from grojobil:main → updated"
+      },
+      {
+        "name": "plainboard",
+        "detail": "fast-forward from hthoene:main → updated"
+      },
+      {
+        "name": "pluck",
+        "detail": "fast-forward from Astrofrogger:main → updated"
+      },
+      {
+        "name": "sure-personal-finance",
+        "detail": "merge from we-promise:main → updated"
+      },
+      {
+        "name": "ZeroPlus",
+        "detail": "fast-forward from JakeCoolnia:main → updated"
+      }
+    ],
+    "conflictRepos": [],
+    "notes": "Run by n8n via GitHub merge-upstream API (no browser)."
   }
 ]
