@@ -1,5 +1,177 @@
 [
   {
+    "date": "2026-12-14T13:44:15-05:00",
+    "dateDisplay": "Dec 14, 2026, 1:44 PM",
+    "trigger": "manual",
+    "durationSec": 616,
+    "status": "failed",
+    "containers": 13,
+    "appsUpdated": 10,
+    "appsFailed": 2,
+    "appsSkipped": 1,
+    "osUpdated": 11,
+    "osFailed": 1,
+    "rebootNeeded": 10,
+    "items": [
+      {
+        "ctid": 100,
+        "name": "alpine-it-tools",
+        "os": "alpine",
+        "osUpdate": "ok",
+        "reboot": false,
+        "app": {
+          "service": "alpine-it-tools",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 105,
+        "name": "InwoodHomebridge",
+        "os": "debian",
+        "osUpdate": "failed",
+        "reboot": false,
+        "app": {
+          "service": "homebridge",
+          "status": "FAILED",
+          "details": "Exit code 100: apt install -y homebridge"
+        }
+      },
+      {
+        "ctid": 110,
+        "name": "orb",
+        "os": "debian",
+        "osUpdate": "excluded",
+        "reboot": false,
+        "app": {
+          "service": "orb",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 111,
+        "name": "myspeed",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "myspeed",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 113,
+        "name": "shlink",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "shlink",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 114,
+        "name": "uptimekuma",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "uptimekuma",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 115,
+        "name": "your-spotify",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "your-spotify",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 117,
+        "name": "domain-monitor",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "domain-monitor",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 119,
+        "name": "speedtest-tracker",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "speedtest-tracker",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 124,
+        "name": "plane",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "space",
+          "status": "ERROR",
+          "details": "No matching ct/space.sh script found"
+        }
+      },
+      {
+        "ctid": 125,
+        "name": "myip",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "myip",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      },
+      {
+        "ctid": 128,
+        "name": "wireguard",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "wireguard",
+          "status": "SKIPPED",
+          "details": "Under-provisioned — increase CPU/RAM to match template"
+        }
+      },
+      {
+        "ctid": 129,
+        "name": "actualbudget",
+        "os": "debian",
+        "osUpdate": "ok",
+        "reboot": true,
+        "app": {
+          "service": "actualbudget",
+          "status": "OK",
+          "details": "Updated successfully"
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-12-13T04:05:09-05:00",
     "dateDisplay": "Dec 13, 2026, 4:05 AM",
     "trigger": "cron",
