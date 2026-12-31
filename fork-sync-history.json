@@ -6817,5 +6817,110 @@
     ],
     "conflictRepos": [],
     "notes": "Run by n8n via GitHub merge-upstream API (no browser)."
+  },
+  {
+    "date": "2026-12-31T03:07:23.011-05:00",
+    "dateDisplay": "Dec 31, 2026, 3:07 AM",
+    "status": "success",
+    "forksChecked": 100,
+    "synced": 23,
+    "upToDate": 77,
+    "conflicts": 0,
+    "syncedRepos": [
+      {
+        "name": "anything-llm",
+        "detail": "fast-forward from Mintplex-Labs:master → updated"
+      },
+      {
+        "name": "awesome-swift-macos-apps",
+        "detail": "fast-forward from jaywcjlove:main → updated"
+      },
+      {
+        "name": "bitchat",
+        "detail": "merge from permissionlesstech:main → updated"
+      },
+      {
+        "name": "bruno",
+        "detail": "fast-forward from usebruno:main → updated"
+      },
+      {
+        "name": "buzz",
+        "detail": "fast-forward from block:main → updated"
+      },
+      {
+        "name": "claude-code-templates",
+        "detail": "fast-forward from davila7:main → updated"
+      },
+      {
+        "name": "docling",
+        "detail": "fast-forward from docling-project:main → updated"
+      },
+      {
+        "name": "Eero-Dashboard",
+        "detail": "fast-forward from EnricoFlammini:main → updated"
+      },
+      {
+        "name": "ever-gauzy",
+        "detail": "fast-forward from ever-co:develop → updated"
+      },
+      {
+        "name": "everything-claude-code",
+        "detail": "fast-forward from affaan-m:main → updated"
+      },
+      {
+        "name": "first2apply",
+        "detail": "fast-forward from beastx-ro:master → updated"
+      },
+      {
+        "name": "Ghost",
+        "detail": "fast-forward from TryGhost:main → updated"
+      },
+      {
+        "name": "ghostty",
+        "detail": "fast-forward from ghostty-org:main → updated"
+      },
+      {
+        "name": "open-design",
+        "detail": "fast-forward from nexu-io:main → updated"
+      },
+      {
+        "name": "openclaw",
+        "detail": "fast-forward from openclaw:main → updated"
+      },
+      {
+        "name": "opencti",
+        "detail": "fast-forward from OpenCTI-Platform:master → updated"
+      },
+      {
+        "name": "opentodo",
+        "detail": "fast-forward from OpenTodoApp:main → updated"
+      },
+      {
+        "name": "penguinpdf",
+        "detail": "fast-forward from grojobil:main → updated"
+      },
+      {
+        "name": "plainboard",
+        "detail": "fast-forward from hthoene:main → updated"
+      },
+      {
+        "name": "sure-personal-finance",
+        "detail": "merge from we-promise:main → updated"
+      },
+      {
+        "name": "terraink",
+        "detail": "fast-forward from yousifamanuel:main → updated"
+      },
+      {
+        "name": "uptime-kuma",
+        "detail": "fast-forward from louislam:master → updated"
+      },
+      {
+        "name": "ZeroPlus",
+        "detail": "fast-forward from JakeCoolnia:main → updated"
+      }
+    ],
+    "conflictRepos": [],
+    "notes": "Run by n8n via GitHub merge-upstream API (no browser)."
   }
 ]
